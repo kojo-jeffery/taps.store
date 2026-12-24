@@ -1,0 +1,9 @@
+{
+  "name": "Beacon",
+  "short_name": "Beacon",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a5c5e",
+  "theme_color": "#0a5c5e",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

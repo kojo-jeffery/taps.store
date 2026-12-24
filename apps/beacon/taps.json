@@ -1,0 +1,12 @@
+{
+  "id": "beacon",
+  "name": "Beacon",
+  "version": "1.0.0",
+  "description": "A shared pond. Everyone who opens it sees everyone else's taps, and it measures the connection on the way.",
+  "runtime": "bun",
+  "start": "bun server.ts",
+  "health": { "path": "/health" },
+  "pages": [{ "name": "Pond", "path": "/" }],
+  "docs": "README.md",
+  "shareable": true
+}
