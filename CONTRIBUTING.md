@@ -1,22 +1,51 @@
 # Publishing to the Tap Store
 
-The Store is this file, `registry.json`: one JSON array anyone can add to. Publishing is one pull request:
+The Store is one file, `registry.json`: a JSON array of apps, sorted by `id`. TAPs downloads it, shows
+what is in it, installs from it and offers updates when it changes.
 
-1. Fork this repo and add your entry to `registry.json` (keep the array sorted by `id`; copy a starter entry and change every field).
-2. Open the PR. A GitHub Action fetches your `tapsJson` URL and checks it against the manifest rules (id, name, version, runtime, pages, abilities shaped like the repo's own starters).
-3. When the Action is green and the entry is merged, every TAPs shows your tap under Community within a day (Settings › Store › Refresh fetches it at once).
+## Add an app
 
-Entry fields:
+1. Put a `taps.json` in your app's folder. `apps/beacon` here is a complete example.
+2. Commit it. Note the full commit hash.
+3. Add an entry to `registry.json` and open a pull request. The check reads your `taps.json` at that
+   commit and compares it with the entry.
 
-- `id`: lowercase letters, digits and dashes, starting with a letter. Must match the `id` inside your taps.json.
-- `name`, `version`, `description`: shown on your Store card. The description is one or two sentences.
-- `author`: your name or handle.
-- `repo`: the HTTPS clone URL of the repo holding your tap.
-- `subdir`: optional path inside the repo when the tap is not at the root (as the starters are).
-- `tags`: up to six short search words.
-- `runtime`: `bun`, `node`, `frankenphp`, `static` or `self`. Must match your taps.json.
-- `tapsJson`: the raw HTTPS URL of your taps.json (so TAPs and the Action can read the manifest without cloning).
-- `icon`: an HTTPS image URL, or `""` for the default glyph tile.
-- `verified`: always `false` in a PR. Nothing is verified until the TAPs owner says how.
+## Entry fields
 
-Rules: one entry per tap; HTTPS URLs only; no placeholders. A tap that phones home, mines, or asks for credentials it does not need is removed.
+| Field                                     | What it is                                                             |
+| ----------------------------------------- | ---------------------------------------------------------------------- |
+| `id`                                      | Lowercase letters, digits and dashes. The same as in `taps.json`.      |
+| `name`, `description`, `author`           | Shown in the Store.                                                    |
+| `version`                                 | The newest version. The same as the first item of `versions`.          |
+| `repo`, `subdir`                          | HTTPS clone address, and the folder in it when the app is not at root. |
+| `runtime`                                 | `bun`, `node`, `frankenphp`, `static` or `self`.                       |
+| `tapsJson`                                | Raw HTTPS address of `taps.json` on the main branch.                   |
+| `icon`                                    | An HTTPS image, or `""`.                                               |
+| `tags`                                    | Up to six words.                                                       |
+| `verified`                                | Always `false` for now.                                                |
+| `versions`                                | Newest first, see below.                                               |
+
+## Versions, and what is safe
+
+```json
+{
+  "version": "1.0.1",
+  "commit": "the full 40 character hash",
+  "released": "2026-12-24",
+  "status": "safe",
+  "reason": "required unless the status is safe",
+  "changes": "one or two sentences"
+}
+```
+
+TAPs installs exactly the commit written here, so nobody can change an app after it was reviewed.
+
+- `safe`: reviewed. Installs normally.
+- `caution`: works, but the owner should read `reason` first. TAPs shows it before installing.
+- `unsafe`: TAPs refuses to install it and warns everyone who has it. Keep the entry, so that the
+  warning reaches them.
+
+To publish an update, commit the app, then add a new first item to `versions` and change `version`.
+Never edit the commit of a version that is already out.
+
+An app that phones home, mines, or asks for credentials it does not need is marked `unsafe`.
