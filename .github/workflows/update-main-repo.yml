@@ -1,0 +1,55 @@
+name: update main repo
+
+# Records every new main commit of this repository in kojo-jeffery/taps, which holds it as a
+# submodule. TAPS_SYNC_TOKEN is a token that may write to that repository. While the secret
+# is not set this does nothing, and `./sync.sh push` in the main repository does the recording.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-main-repo
+  cancel-in-progress: true
+
+jobs:
+  point:
+    runs-on: namespace-profile-taps
+    timeout-minutes: 5
+    env:
+      READY: ${{ secrets.TAPS_SYNC_TOKEN != '' }}
+    steps:
+      - if: env.READY == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: module
+      - if: env.READY == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: kojo-jeffery/taps
+          token: ${{ secrets.TAPS_SYNC_TOKEN }}
+          path: main
+      - name: Record the new commit
+        if: env.READY == 'true'
+        run: |
+          sha=$(git -C module rev-parse HEAD)
+          cd main
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for try in 1 2 3 4 5; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            if [ "$(git rev-parse HEAD:taps.store)" = "$sha" ]; then
+              echo "already at $sha"
+              exit 0
+            fi
+            git update-index --cacheinfo "160000,$sha,taps.store"
+            git commit --quiet -m "Update taps.store to ${sha:0:7}"
+            git push origin HEAD:main && exit 0
+            sleep "$try"
+          done
+          exit 1
