@@ -1,7 +1,7 @@
 name: update main repo
 
 # Records every new main commit of this repository in kojo-jeffery/taps, which holds it as a
-# submodule. TAPS_SYNC_TOKEN is a token that may write to that repository. While the secret
+# submodule. TAPS_SYNC_KEY is a deploy key that may write to that repository only. While the secret
 # is not set this does nothing, and `./sync.sh push` in the main repository does the recording.
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
     runs-on: namespace-profile-taps
     timeout-minutes: 5
     env:
-      READY: ${{ secrets.TAPS_SYNC_TOKEN != '' }}
+      READY: ${{ secrets.TAPS_SYNC_KEY != '' }}
     steps:
       - if: env.READY == 'true'
         uses: actions/checkout@v7
@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: kojo-jeffery/taps
-          token: ${{ secrets.TAPS_SYNC_TOKEN }}
+          ssh-key: ${{ secrets.TAPS_SYNC_KEY }}
           path: main
       - name: Record the new commit
         if: env.READY == 'true'
