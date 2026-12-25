@@ -1,0 +1,14 @@
+{
+  "id": "quicknote",
+  "name": "QuickNote",
+  "version": "1.0.0",
+  "description": "A fast shared scratchpad for notes and snippets with live sync across everyone on the link.",
+  "runtime": "bun",
+  "start": "bun server.ts",
+  "port": 0,
+  "health": { "path": "/api/notes", "timeoutMs": 15000 },
+  "pages": [{ "name": "Notes", "path": "/" }],
+  "shareable": true,
+  "abilities": ["quicknote:open"],
+  "env": {}
+}
