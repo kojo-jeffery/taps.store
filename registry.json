@@ -21,5 +21,97 @@
         "changes": "First version."
       }
     ]
+  },
+  {
+    "id": "hono-starter",
+    "name": "Hono Starter",
+    "version": "1.0.0",
+    "description": "A minimal Hono web app with a live API route and a built-in docs page, ready to fork or test.",
+    "author": "TAPs",
+    "repo": "https://github.com/kojo-jeffery/taps.store",
+    "subdir": "templates/hono-starter",
+    "tags": ["starter", "api", "bun"],
+    "runtime": "bun",
+    "tapsJson": "https://raw.githubusercontent.com/kojo-jeffery/taps.store/main/templates/hono-starter/taps.json",
+    "icon": "",
+    "verified": false,
+    "versions": [
+      {
+        "version": "1.0.0",
+        "commit": "7b1325c8fd25f5d1e21adeb7c1b3d5ee6f16a0a6",
+        "released": "2026-12-24",
+        "status": "safe",
+        "changes": "Initial Hono starter template."
+      }
+    ]
+  },
+  {
+    "id": "php-starter",
+    "name": "PHP Starter",
+    "version": "1.0.0",
+    "description": "A plain PHP web app served with FrankenPHP, with no framework and no install step.",
+    "author": "TAPs",
+    "repo": "https://github.com/kojo-jeffery/taps.store",
+    "subdir": "templates/php-starter",
+    "tags": ["starter", "php", "web"],
+    "runtime": "frankenphp",
+    "tapsJson": "https://raw.githubusercontent.com/kojo-jeffery/taps.store/main/templates/php-starter/taps.json",
+    "icon": "",
+    "verified": false,
+    "versions": [
+      {
+        "version": "1.0.0",
+        "commit": "7b1325c8fd25f5d1e21adeb7c1b3d5ee6f16a0a6",
+        "released": "2026-12-24",
+        "status": "safe",
+        "changes": "Initial PHP starter template."
+      }
+    ]
+  },
+  {
+    "id": "quicknote",
+    "name": "QuickNote",
+    "version": "1.0.0",
+    "description": "A fast shared scratchpad for notes and snippets with live sync across everyone on the link.",
+    "author": "TAPs",
+    "repo": "https://github.com/kojo-jeffery/taps.store",
+    "subdir": "apps/quicknote",
+    "tags": ["notes", "utilities", "live"],
+    "runtime": "bun",
+    "tapsJson": "https://raw.githubusercontent.com/kojo-jeffery/taps.store/main/apps/quicknote/taps.json",
+    "icon": "https://raw.githubusercontent.com/kojo-jeffery/taps.store/main/apps/quicknote/public/icon.svg",
+    "verified": false,
+    "versions": [
+      {
+        "version": "1.0.0",
+        "commit": "e3fa6da0de899de8b7d5c048bfc04c62db050a55",
+        "released": "2026-12-25",
+        "status": "safe",
+        "changes": "First version with live shared notes API."
+      }
+    ]
+  },
+  {
+    "id": "static-starter",
+    "name": "Static Starter",
+    "version": "1.0.0",
+    "description": "A zero-build static web app served straight from its folder, ideal for lightweight pages and demos.",
+    "author": "TAPs",
+    "repo": "https://github.com/kojo-jeffery/taps.store",
+    "subdir": "templates/static-starter",
+    "tags": ["starter", "static", "web"],
+    "runtime": "static",
+    "tapsJson": "https://raw.githubusercontent.com/kojo-jeffery/taps.store/main/templates/static-starter/taps.json",
+    "icon": "",
+    "verified": false,
+    "versions": [
+      {
+        "version": "1.0.0",
+        "commit": "7b1325c8fd25f5d1e21adeb7c1b3d5ee6f16a0a6",
+        "released": "2026-12-24",
+        "status": "safe",
+        "changes": "Initial static starter template."
+      }
+    ]
   }
 ]
